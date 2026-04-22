@@ -1089,32 +1089,6 @@
     }
   }
 
-  // ── COUNTDOWN ──
-  function startCountdown() {
-    function tick() {
-      const now = new Date();
-      const bd = new Date(now.getFullYear(), 3, 23, 23, 59, 59); // April 23 (month is 0-indexed, so 3 = April)
-      const diff = bd - now;
-      if (diff <= 0) {
-        document.getElementById('cd-days').textContent = '00';
-        document.getElementById('cd-hours').textContent = '00';
-        document.getElementById('cd-mins').textContent = '00';
-        document.getElementById('cd-secs').textContent = '00';
-        return;
-      }
-      const days = Math.floor(diff / 86400000);
-      const hrs = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-      document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
-      document.getElementById('cd-hours').textContent = String(hrs).padStart(2,'0');
-      document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
-      document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
-    }
-    tick();
-    setInterval(tick, 1000);
-  }
-
   // ── SCROLL ANIMATIONS ──
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((e, i) => {
